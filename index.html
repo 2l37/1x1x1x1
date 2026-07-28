@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1x — Developer & Tools Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #09090b;
+      --card-bg: rgba(18, 18, 22, 0.75);
+      --red-primary: #ff1a3d;
+      --red-glow: rgba(255, 26, 61, 0.4);
+      --red-dark: #800a1c;
+      --text-main: #f3f3f7;
+      --text-sub: #a1a1aa;
+      --border: rgba(255, 26, 61, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Background Glows */
+    .glow-1 {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, var(--red-glow) 0%, rgba(0,0,0,0) 70%);
+      top: -50px;
+      left: -50px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glow-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(128, 10, 28, 0.35) 0%, rgba(0,0,0,0) 70%);
+      bottom: -100px;
+      right: -100px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Main Container Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 20px var(--red-glow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 26, 61, 0.5);
+      transform: translateY(-4px);
+    }
+
+    /* Profile Avatar Ring */
+    .avatar-wrapper {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+    }
+
+    .avatar-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red-primary), var(--bg), var(--red-dark));
+      padding: 3px;
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      background: #111;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--red-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Text & Badges */
+    .title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      text-shadow: 0 0 12px var(--red-glow);
+    }
+
+    .subtitle {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .badge-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      background: rgba(255, 26, 61, 0.08);
+      border: 1px solid rgba(255, 26, 61, 0.2);
+      color: #ff6680;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Feature Highlight Box */
+    .feature-box {
+      background: rgba(0, 0, 0, 0.4);
+      border-left: 3px solid var(--red-primary);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .feature-box strong {
+      color: var(--text-main);
+    }
+
+    /* Buttons */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+      color: #fff;
+      box-shadow: 0 4px 15px var(--red-glow);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 25px rgba(255, 26, 61, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 26, 61, 0.4);
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <div class="card">
+    <div class="avatar-wrapper">
+      <div class="avatar-ring">
+        <div class="avatar">1x</div>
+      </div>
+    </div>
+
+    <h1 class="title">1x</h1>
+    <p class="subtitle">Developer & Automation Specialist</p>
+
+    <div class="badge-container">
+      <span class="badge">Tool Maker</span>
+      <span class="badge">Store Owner</span>
+      <span class="badge">Automation</span>
+    </div>
+
+    <div class="feature-box">
+      <strong>⚡ What I Do:</strong> Developing high-performance tools, custom bots, and utilities. Check out my official Discord store below.
+    </div>
+
+    <a href="https://discord.gg/1x" target="_blank" class="btn btn-primary">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+      Join Best Store (discord.gg/1x)
+    </a>
+
+    <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('discord.gg/1x'); alert('Store link copied!');">
+      Copy Store Invite
+    </button>
+
+    <div class="footer">
+      © 1x — All Rights Reserved
+    </div>
+  </div>
+
+</body>
+</html>
